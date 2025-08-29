@@ -3,10 +3,20 @@ from pydantic import BaseModel
 from typing import List
 
 app = FastAPI()
+# Root route
+@app.get("/")
+async def root():
+    return {"message": "Welcome to Sowjanya's BFHL API. Use /bfhl for requests."}
 
 # Input model
 class InputData(BaseModel):
     data: List[str]
+@app.get("/bfhl")
+async def bfhl_status():
+    return {
+        "is_success": True,
+        "message": "BFHL API is live and working!"
+    }
 
 @app.post("/bfhl")
 async def bfhl(input_data: InputData):
